@@ -379,21 +379,6 @@ done
 
 ip_report_cooldown=$(awk "BEGIN {printf \"%.0f\", $cooldown_hours * 3600000}")
 
-# Auto-update
-echo -e "\n     Automatically update script via 'git pull' on schedule. May cause issues with breaking changes."
-existing_auto_update=$(extract_config_value "AUTO_UPDATE_ENABLED")
-auto_update_enabled=$(ask_config "> 🔄 Enable automatic updates? (true/false): " "${existing_auto_update:-false}" "bool")
-
-# Auto-update schedule (only if enabled)
-if [[ $auto_update_enabled == "true" ]]; then
-    echo -e "\n     When to check for updates (cron format)."
-    echo "     Default '0 14,16,20 * * *' = daily at 14:00, 16:00, 20:00"
-    existing_update_schedule=$(extract_config_value "AUTO_UPDATE_SCHEDULE")
-    auto_update_schedule=$(ask_config "> 📅 Auto-update schedule (cron): " "${existing_update_schedule:-0 14,16,20 * * *}" "cron")
-else
-    auto_update_schedule="0 14,16,20 * * *"
-fi
-
 # Discord webhook
 echo -e "\n     Receive Discord notifications about important events, daily summaries of blocked IPs, and errors."
 existing_discord_enabled=$(extract_config_value "DISCORD_WEBHOOK_ENABLED")
@@ -438,8 +423,6 @@ sed -i \
     -e "s|IPv6_SUPPORT: .*|IPv6_SUPPORT: $ipv6_support,|" \
     -e "s|SNIFFCAT_API_KEY: .*|SNIFFCAT_API_KEY: '$api_token',|" \
     -e "s|IP_REPORT_COOLDOWN: .*|IP_REPORT_COOLDOWN: $ip_report_cooldown,|" \
-    -e "s|AUTO_UPDATE_ENABLED: .*|AUTO_UPDATE_ENABLED: $auto_update_enabled,|" \
-    -e "s|AUTO_UPDATE_SCHEDULE: .*|AUTO_UPDATE_SCHEDULE: '$auto_update_schedule',|" \
     -e "s|DISCORD_WEBHOOK_ENABLED: .*|DISCORD_WEBHOOK_ENABLED: $discord_enabled,|" \
     -e "s|DISCORD_WEBHOOK_URL: .*|DISCORD_WEBHOOK_URL: '$discord_url',|" \
     -e "s|DISCORD_WEBHOOK_USERNAME: .*|DISCORD_WEBHOOK_USERNAME: '$discord_username',|" \
@@ -497,6 +480,5 @@ echo "💾 Cache File         : $cache_file"
 echo "🌐 IP Assignment      : $ip_assignment"
 echo "🔢 IPv6 Support       : $ipv6_support"
 echo "⏱️ Report Cooldown    : $cooldown_hours hours"
-echo "🔄 Auto-Updates       : $auto_update_enabled"
 echo "💬 Discord Webhooks   : $discord_enabled"
 echo "📂 Script Directory   : $PWD"
