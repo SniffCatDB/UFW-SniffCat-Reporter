@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@logdna/tail-file": "^5.0.3",
-    "axios": "^1.22.0",
+    "axios": "^1.23.0",
     "cron": "^5.0.1",
     "csv-parse": "^7.0.3",
     "csv-stringify": "^6.9.0",
@@ -36,7 +36,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "globals": "^17.15.0"
+    "globals": "^17.15.1"
   },
   "engines": {
     "node": ">=22.13.0"
