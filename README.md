@@ -54,10 +54,10 @@ bash <(wget -qO- https://raw.githubusercontent.com/SniffCatDB/UFW-SniffCat-Repor
 
 ### Manually
 #### Node.js installation
-See https://gist.github.com/sefinek/fb50041a5f456321d58104bbf3f6e649.
+See: https://gist.github.com/sefinek/fb50041a5f456321d58104bbf3f6e649
 
 #### Git installation
-See https://gist.github.com/sefinek/1de50073ffbbae82fc901506304f0ada.
+See: https://gist.github.com/sefinek/1de50073ffbbae82fc901506304f0ada
 
 #### Commands
 ```bash
