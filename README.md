@@ -9,7 +9,7 @@ An integration tool designed to analyze UFW logs and report IP addresses blocked
 To prevent excessive reporting of the same IP address within a short time period, the tool uses a temporary cache file to track previously reported IP addresses.
 
 ⭐ If you like this repository or find it useful, I'd greatly appreciate it if you could give it a star. Many thanks!  
-Also, check this out: [sefinek/Cloudflare-WAF-To-SniffCat](https://github.com/sefinek/Cloudflare-WAF-To-SniffCat)
+Also, check this out: [SniffCatDB/Cloudflare-WAF-To-SniffCat](https://github.com/SniffCatDB/Cloudflare-WAF-To-SniffCat)
 
 > [!IMPORTANT]
 > - If you'd like to make changes to any files in this repository, please start by creating a [public fork](https://github.com/SniffCatDB/UFW-SniffCat-Reporter/fork).
@@ -31,7 +31,7 @@ Also, check this out: [sefinek/Cloudflare-WAF-To-SniffCat](https://github.com/se
 5. **IP Whitelist** – Maintain a `whitelist.txt` file with IP addresses that should never be reported (e.g., your home IP when running on a VPS). The file is watched for changes and reloaded automatically.
 6. **UDP Traffic Filtering** – UDP traffic is automatically skipped.
 7. **Report Cooldown** – Prevents duplicate reports of the same IP within a configurable time window.
-8. **Bulk Reporting Support** – If the script encounters a rate limit, it will start buffering collected IPs and send a bulk report.
+8. **Rate Limit Handling** – If the daily report limit is reached, reporting is paused until the limit resets.
 9. **Discord Webhooks Integration**:
     - Critical notifications
     - Script error alerts
@@ -67,8 +67,12 @@ git clone --recurse-submodules https://github.com/SniffCatDB/UFW-SniffCat-Report
 cd ufw-sniffcat
 npm install --omit=dev
 cp config.default.js config.js
-sudo chown syslog:"$USER" "$ufw_log_path"
-sudo chmod 640 "$ufw_log_path"
+```
+
+Open `config.js` and set `SNIFFCAT_API_KEY` ([get your API key](https://sniffcat.com/api)). Then run the commands below. If your UFW log is not in `/var/log/ufw.log`, change the path here and in `UFW_LOG_FILE`.
+```bash
+sudo chown syslog:"$USER" /var/log/ufw.log
+sudo chmod 640 /var/log/ufw.log
 npm install -g pm2@latest
 sudo mkdir -p /var/log/ufw-sniffcat
 sudo chown -R "$USER":"$USER" /var/log/ufw-sniffcat

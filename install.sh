@@ -360,7 +360,7 @@ ipv6_support=$(ask_config "> 🔢 Enable IPv6 support? (true/false): " "${existi
 
 # IP report cooldown
 echo -e "\n     Minimum time (in hours) before reporting the same IP again."
-echo "     Recommended: 12 hours. Minimum: 0.25 (15 minutes) due to SniffCat rate limits."
+echo "     Recommended: 12 hours. Minimum: 0.34 (about 20 minutes) due to SniffCat rate limits."
 existing_cooldown=$(extract_config_value "IP_REPORT_COOLDOWN")
 default_cooldown_hours="12"
 if [[ -n $existing_cooldown ]]; then
@@ -369,11 +369,11 @@ fi
 
 while true; do
     cooldown_hours=$(ask_config "> ⏱️ IP report cooldown (hours): " "$default_cooldown_hours" "number")
-    # Check if >= 0.25 (15 minutes)
-    if awk "BEGIN {exit !($cooldown_hours >= 0.25)}"; then
+    # Check if >= 0.34 (about 20 minutes)
+    if awk "BEGIN {exit !($cooldown_hours >= 0.34)}"; then
         break
     else
-        echo "❌ Minimum cooldown is 0.25 hours (15 minutes)" >&2
+        echo "❌ Minimum cooldown is 0.34 hours (about 20 minutes)" >&2
     fi
 done
 
