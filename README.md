@@ -89,6 +89,12 @@ So don't be surprised if the number of reports sent to SniffCat exceeds a thousa
 pm2 logs ufw-sniffcat
 ```
 
+### 🔄 Update
+Run this in the project directory. It downloads the latest version, installs dependencies and restarts the PM2 process. Your `config.js` stays unchanged.
+```bash
+npm run update
+```
+
 ### 📄 Example reports
 ```text
 Blocked by UFW on homeserver1 [80/tcp]
